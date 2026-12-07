@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parabel-Garten</title>
+<meta name="claude:search" content="Ein Übungstool für quadratische Funktionen: Schülerinnen und Schüler wandeln die Scheitelpunktform in die Normalform um und umgekehrt mit quadratischer Ergänzung, Zeile für Zeile mit Vorzeichen- und Zahlenfeldern. Jede gelöste Aufgabe lässt eine Pflanze im Beet wachsen, nach vier Aufgaben blüht sie, dann kommen Insekten und weitere Blumen. Pastelliges Design mit dezenten Kreisen, zwei Tipps je Aufgabe und ein Code zum Weiterüben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, ermutigend, ruhig – ein Lernbeet für Klasse 9
+   IDEA: ein Gartenbeet mit vier Pflanzkästen, jede Aufgabe lässt etwas wachsen
+   PICTURE: gezeichnete Beete mit Gras, Keim, Blüte, Insekten und Nachbarblumen
+   COLOUR and TYPE: Pastell (Rosé, Butter, Flieder, Mint) auf hellem Grund, Nunito
+   LAYOUT: Kacheln im Raster, Übungsansicht mit Rechenzeilen links und Beet rechts */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5fc,#1b1a24);--ink:light-dark(#2e2b40,#ece9f6);--mut:light-dark(#6d6884,#aaa5c0);--card:light-dark(#ffffffde,#262433e6);--line:light-dark(#e3ddf0,#3a3750);--rose:light-dark(#fde3ec,#3a2531);--butter:light-dark(#fff0c4,#3a3322);--lilac:light-dark(#ece4fe,#2e2843);--mint:light-dark(#dcf3e8,#20352c);--ca:light-dark(#2f74d0,#8ab8f5);--cb:light-dark(#d23f74,#f59bb8);--cp:light-dark(#7446d2,#bba1f7);--ck:light-dark(#22895c,#7fd6a8);--ok:light-dark(#2f9a6a,#7fd6a8);--bad:light-dark(#d2475b,#f58a9a);--soil:light-dark(#e6ccb2,#5b4636);--stem:#6fbf8e;--grass:light-dark(#9fdab4,#5fae7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;pointer-events:none}
+body::before{width:520px;height:520px;top:-180px;right:-160px;background:radial-gradient(circle,light-dark(#fbd3e2,#3a2638),transparent 70%)}
+body::after{width:460px;height:460px;bottom:-160px;left:-140px;background:radial-gradient(circle,light-dark(#cfeedd,#1f3a2e),transparent 70%)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.intro{max-width:62ch;color:var(--mut);margin:0 0 20px}
+.codebox{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--card);border-radius:22px;padding:14px 20px;margin-bottom:8px}
+.codebox span{color:var(--mut);font-size:14px;display:block}.codebox b{font-size:22px;letter-spacing:2px}
+.codebox form{display:flex;gap:8px;flex-wrap:wrap}
+.codebox input{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;width:12em;background:light-dark(#fff,#1f1d2a);color:var(--ink);text-transform:uppercase}
+.pill{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--cp);color:light-dark(#fff,#1b1a24)}
+#cmsg{font-size:14px;font-weight:700}
+h2.grp{font-size:22px;margin:28px 0 14px;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{position:relative;overflow:hidden;border:0;border-radius:28px;padding:18px 20px 20px;text-align:left;display:grid;gap:4px;background:var(--c);transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px light-dark(#4a3b7a22,#0006)}
+.tile::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-70px;background:light-dark(#ffffff80,#ffffff0d)}
+.t-rose{--c:var(--rose)}.t-butter{--c:var(--butter)}.t-lilac{--c:var(--lilac)}.t-mint{--c:var(--mint)}
+.bed svg{width:100%;height:auto;display:block;position:relative}
+.tile b{font-size:21px;position:relative}.tile .f{font-size:16px;position:relative}.tile em{font-style:normal;color:var(--mut);font-size:15px;position:relative}
+.reset{margin-top:30px;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--mut);font-size:14px;min-height:44px}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="home" class="band">
+  <h1>Parabel-Garten</h1>
+  <p class="intro">Wandle quadratische Funktionen um. Mit jeder richtig gelösten Aufgabe verändert sich dein Beet: Nach 4 Aufgaben blüht die erste Blume, danach kommen Insekten und weitere Blumen dazu.</p>
+  <div class="codebox">
+    <div><span>Dein Code zum Weiterüben – schreib ihn dir auf!</span><b id="code"></b></div>
+    <form id="cf"><input id="ci" placeholder="Code eingeben" aria-label="Code eingeben" autocomplete="off"><button class="pill">Laden</button></form>
+    <span id="cmsg" aria-live="polite"></span>
+  </div>
+  <h2 class="grp">Scheitelpunktform → Normalform</h2>
+  <div class="tiles" id="g0"></div>
+  <h2 class="grp">Normalform → Scheitelpunktform</h2>
+  <div class="tiles" id="g1"></div>
+  <button class="reset" id="reset">Garten zurücksetzen</button>
+</main>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:20px}
+.bar h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:800}
+.back{border:0;background:var(--card);border-radius:99px;padding:10px 18px;min-height:44px;font-weight:700}
+.exg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.card{background:var(--card);border-radius:26px;padding:clamp(16px,2.5vw,28px);box-shadow:0 4px 22px light-dark(#4a3b7a12,#0005)}
+.auf{margin:0 0 6px;font-weight:700}
+.leg{margin:0 0 14px;color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.leg i{display:inline-block;vertical-align:middle;width:22px;height:22px;border:2px solid var(--mut);margin-right:5px}
+.leg .r{border-radius:50%}.leg .q{border-radius:5px}
+.row{display:grid;grid-template-columns:minmax(0,max-content) minmax(7.5em,13em);column-gap:14px;align-items:center;padding:8px 0}
+.tip2 .eq{padding-bottom:26px}
+.eq{font-size:21px;white-space:nowrap;padding:4px 2px;font-variant-numeric:tabular-nums}
+.lb{font-weight:700;font-size:15px;line-height:1.3;border-left:3px solid var(--cp);padding-left:10px;color:var(--ink)}
+.row.side .eq{background:var(--lilac);border-radius:14px;padding:6px 12px}
+.row.side .lb{border-color:var(--line);color:var(--mut)}
+.task{grid-column:1/-1;margin:8px 0 4px;padding:12px 16px;border-radius:16px;background:light-dark(#f6f2fe,#2c2840);display:grid;gap:8px}
+.task p{margin:0}.task .a{font-weight:700}
+.hint{color:var(--cp);font-size:15px;display:none}.tip2 .hint{display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rev{border:1px solid var(--line);background:none;border-radius:99px;padding:8px 16px;min-height:44px;color:var(--mut)}
+.msg{font-size:15px;color:var(--bad);font-weight:700}
+.fd,.tk{position:relative;display:inline-block}
+.fd small,.tk small{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap;display:none;line-height:1}
+.tip2 .fd small,.tip2 .tk small,.row.lab .c-a small,.row.lab .c-p small{display:block}.row.lab .eq{padding-bottom:26px}.row.lab .c-a{color:var(--ca)}.row.lab .c-p{color:var(--cp)}
+.sq{width:3.3em;font:inherit;font-size:.92em;font-weight:700;text-align:center;padding:4px 2px;border-radius:7px;border:2px solid var(--line);background:light-dark(#fff,#1f1d2a);color:var(--ink);vertical-align:middle}
+.sb{width:1.6em;height:1.6em;border-radius:50%;border:2px solid var(--line);background:light-dark(#fff,#1f1d2a);font-weight:800;font-size:.9em;line-height:1;padding:0;vertical-align:middle;margin-right:3px;color:var(--mut)}
+.sb.set{color:var(--ink)}
+.sq:disabled,.sb:disabled{opacity:1;cursor:default}
+.ok{border-color:var(--ok)!important;background:light-dark(#e8f7ef,#1d3329)!important;color:var(--ink)}
+.bad{border-color:var(--bad)!important;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tip2 .c-a{color:var(--ca)}.tip2 .c-b{color:var(--cb)}.tip2 .c-p{color:var(--cp)}.tip2 .c-k{color:var(--ck)}
+.tip2 .fd.c-a :is(.sq,.sb){border-color:var(--ca)}.tip2 .fd.c-b :is(.sq,.sb){border-color:var(--cb)}.tip2 .fd.c-p :is(.sq,.sb){border-color:var(--cp)}.tip2 .fd.c-k :is(.sq,.sb){border-color:var(--ck)}
+#done{margin-top:16px}
+.win{border-radius:22px;padding:16px 20px;background:var(--mint);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.win p{margin:0;font-weight:800;font-size:18px}
+.side{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:10px 24px;align-items:start}.side .bed{grid-row:span 6}.tnote{margin:-4px 0 0;font-size:13px;color:var(--mut)}.tips{display:grid;gap:10px}
+.side .bed{border-radius:22px;background:var(--c);position:relative;overflow:hidden;padding:10px 10px 0}
+.side .bed::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-50px;top:-50px;background:light-dark(#ffffff80,#ffffff0d)}
+#prog,#code2{margin:0;color:var(--mut);font-size:15px;text-align:center}
+.tb{border:2px solid var(--line);background:none;border-radius:16px;padding:10px 14px;min-height:44px;font-weight:700;text-align:left}
+.tb:disabled{opacity:.45;cursor:not-allowed}
+.tb[aria-pressed=true]{border-color:var(--cp);background:var(--lilac)}
+#fp{border-radius:16px;background:var(--lilac);padding:12px 16px;font-size:17px;line-height:1.9}
+#fp .c-a{color:var(--ca)}#fp .c-b{color:var(--cb)}#fp .c-p{color:var(--cp)}
+.skip{border:0;background:none;color:var(--mut);text-decoration:underline;min-height:44px}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes grow{from{transform:scale(.4);opacity:.2}}
+@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.side .bed{grid-row:auto;max-width:380px;margin:0 auto;width:100%}.row{grid-template-columns:minmax(0,1fr)}.lb{margin-top:4px}}
+</style>
+<main id="ex" class="band" hidden>
+  <div class="bar"><button class="back" id="back">← Zurück zum Garten</button><h2 id="exT"></h2></div>
+  <div class="exg">
+    <aside class="card side">
+      <div class="bed" id="bigBed"></div>
+      <p id="prog"></p>
+      <button class="tb" id="t1" aria-pressed="false">Tipp 1 · Binomische Formeln</button>
+      <div id="fp" hidden>
+        <div>1. (<span class="c-a">a</span> + <span class="c-b">b</span>)² = <span class="c-a">a²</span> + <span class="c-p">2ab</span> + <span class="c-b">b²</span></div>
+        <div>2. (<span class="c-a">a</span> − <span class="c-b">b</span>)² = <span class="c-a">a²</span> − <span class="c-p">2ab</span> + <span class="c-b">b²</span></div>
+        <div>3. (<span class="c-a">a</span> + <span class="c-b">b</span>)(<span class="c-a">a</span> − <span class="c-b">b</span>) = <span class="c-a">a²</span> − <span class="c-b">b²</span></div>
+      </div>
+      <button class="tb" id="t2" aria-pressed="false" disabled>Tipp 2 · Farben &amp; Beschriftungen</button>
+      <p class="tnote">Tipp 2 kannst du erst öffnen, wenn du Tipp 1 angeschaut hast.</p>
+      <button class="skip" id="skip">Andere Aufgabe</button>
+      <p id="code2"></p>
+    </aside>
+    <section class="card" id="work">
+      <p class="auf" id="auf"></p>
+      <p class="leg"><span><i class="r"></i>rundes Feld: Vorzeichen + oder − (antippen)</span><span><i class="q"></i>eckiges Feld: Zahl</span></p>
+      <div id="steps"></div>
+      <div id="done"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const IDS=['spfL','spfS','nfL','nfS'];
+const TILES=[
+ {id:'spfL',g:0,t:'Leicht',f:'f(x) = (x − d)² + e',c:'rose',h:'Scheitelpunktform → Normalform · leicht',a:'Forme die Scheitelpunktform in die Normalform um.'},
+ {id:'spfS',g:0,t:'Schwer',f:'f(x) = a(x − d)² + e',c:'butter',h:'Scheitelpunktform → Normalform · schwer',a:'Forme die Scheitelpunktform in die Normalform um.'},
+ {id:'nfL',g:1,t:'Ohne Vorfaktor',f:'f(x) = x² + bx + c',c:'lilac',h:'Normalform → Scheitelpunktform · ohne Vorfaktor',a:'Forme die Normalform mit quadratischer Ergänzung in die Scheitelpunktform um und gib den Scheitelpunkt an.'},
+ {id:'nfS',g:1,t:'Mit Vorfaktor',f:'f(x) = ax² + bx + c',c:'mint',h:'Normalform → Scheitelpunktform · mit Vorfaktor',a:'Forme die Normalform mit quadratischer Ergänzung in die Scheitelpunktform um und gib den Scheitelpunkt an.'}];
+const KIND={spfL:{p:'#f59bb8',m:'#ffd98a',n:6,rx:5,ry:9,r:8},spfS:{p:'#ffcf5c',m:'#b98b5e',n:12,rx:3.2,ry:8,r:9},nfL:{p:'#b89cf2',m:'#ffe9a8',n:5,rx:6.5,ry:8,r:8},nfS:{p:'#ffffff',m:'#f6c445',n:10,rx:3,ry:8.5,r:9,s:'#bcd8c7'}};
+const KEY='parabelgarten-v1';let data={spfL:0,spfS:0,nfL:0,nfS:0};
+try{Object.assign(data,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
+const fmt=n=>{const r=Math.round(n*10000)/10000;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
+const sg=n=>n===0?'':(n<0?' − ':' + ')+fmt(Math.abs(n));
+const cx=v=>Math.abs(v)===1?'':fmt(Math.abs(v));
+const term=v=>(v<0?'− ':'+ ')+cx(v)+'x';
+const fA=a=>a===1?'':a===-1?'−':fmt(a);
+const tk=(t,c,l)=>`<span class="tk c-${c}">${t}<small>${l}</small></span>`;
+const T=(v,c='',l='')=>({k:'t',v,c,l}),N=(v,c='',l='')=>({k:'n',v,c,l}),X=(c,l)=>({k:'x',c,l});
+const hOrI=()=>Math.random()<.25?pick([-2.5,-1.5,-0.5,0.5,1.5,2.5]):nz(-6,6);
+
+/* ---------- Code ---------- */
+const chk=s=>([...s].reduce((a,c,i)=>a+parseInt(c,36)*(i+3),7)%36).toString(36).toUpperCase();
+const enc=()=>{const s=IDS.map(i=>Math.min(data[i],1295).toString(36).padStart(2,'0')).join('').toUpperCase();return s.slice(0,4)+'-'+s.slice(4,8)+'-'+chk(s)};
+const dec=str=>{const t=str.toUpperCase().replace(/[^0-9A-Z]/g,'');if(t.length!==9||chk(t.slice(0,8))!==t[8])return null;const o={};IDS.forEach((id,i)=>o[id]=parseInt(t.slice(2*i,2*i+2),36));return o};
+
+/* ---------- Beet ---------- */
+const leaf=(y,s,z)=>`<path transform="translate(0 ${y}) scale(${s*z} ${z})" d="M0 0 Q9 -10 21 -4 Q11 4 0 0Z" fill="#8fd3a8" stroke="#6fbf8e" stroke-width=".7"/>`;
+const flower=(K,sc)=>{let p='';for(let i=0;i<K.n;i++)p+=`<ellipse cx="0" cy="${-K.r}" rx="${K.rx}" ry="${K.ry}" transform="rotate(${360/K.n*i})" fill="${K.p}" stroke="${K.s||'none'}" stroke-width=".8"/>`;return `<g transform="scale(${sc})">${p}<circle r="5.5" fill="${K.m}"/></g>`};
+function mainPlant(m,K){
+ const H=[12,26,40,52,60,66,70][m],g=[`<path d="M0 0 Q-4 ${-H/2} 0 ${-H}" stroke="var(--stem)" stroke-width="${m?3.5:2.5}" fill="none" stroke-linecap="round"/>`];
+ if(m===0)g.push(leaf(-H,1,.42),leaf(-H,-1,.42));
+ if(m>=1)g.push(leaf(-H*.45,1,.72),leaf(-H*.45,-1,.72));
+ if(m===1)g.push(leaf(-H,1,.4),leaf(-H,-1,.4));
+ if(m>=2)g.push(leaf(-H*.72,1,.6),leaf(-H*.72,-1,.6));
+ if(m>=5)g.push(leaf(-H*.2,1,1),leaf(-H*.2,-1,1));
+ if(m===3)g.push(`<g transform="translate(0 ${-H})"><path d="M0 -17 C8 -10 7 -2 0 0 C-7 -2 -8 -10 0 -17Z" fill="${K.p}" stroke="${K.s||'none'}"/><path d="M-7 -4 Q-4 1 0 0 Q4 1 7 -4 Q3 -1 0 1 Q-3 -1 -7 -4Z" fill="#6fbf8e"/></g>`);
+ if(m===2)g.push(`<path d="M0 ${-H} q-3 -5 0 -8 q3 3 0 8Z" fill="#8fd3a8"/>`);
+ if(m>=4)g.push(`<g transform="translate(0 ${-H})">${flower(K,m>=5?1.15:.95)}</g>`);
+ if(m>=6)g.push(`<path d="M0 ${-H*.5} Q12 ${-H*.58} 19 ${-H*.76}" stroke="var(--stem)" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(19 ${-H*.76})">${flower(K,.55)}</g>`);
+ return g.join('');
+}
+const bee=`<ellipse cx="-2" cy="-7" rx="4" ry="6.5" fill="#fff" opacity=".9" transform="rotate(-25 -2 -7)"/><ellipse cx="3" cy="-7" rx="4" ry="6.5" fill="#fff" opacity=".9" transform="rotate(25 3 -7)"/><ellipse rx="8" ry="5" fill="#ffd24d"/><path d="M-2 -4.7v9.4M2.5 -4.5v9" stroke="#4a3b2a" stroke-width="1.8"/><circle cx="8" cy="-1" r="2.6" fill="#4a3b2a"/>`;
+const fly=c=>`<ellipse cx="-6" cy="-5" rx="7" ry="5.5" transform="rotate(-30 -6 -5)" fill="${c}"/><ellipse cx="6" cy="-5" rx="7" ry="5.5" transform="rotate(30 6 -5)" fill="${c}"/><ellipse cx="-4.5" cy="4" rx="4" ry="3.5" fill="${c}"/><ellipse cx="4.5" cy="4" rx="4" ry="3.5" fill="${c}"/><rect x="-1" y="-9" width="2" height="16" rx="1" fill="#5a4a6a"/><path d="M0 -9 q-2 -5 -5 -6M0 -9 q2 -5 5 -6" stroke="#5a4a6a" fill="none"/>`;
+const bug=`<path d="M-7 0 A7 7 0 0 1 7 0Z" fill="#ef6b6b"/><path d="M0 -7V0" stroke="#3a2a2a"/><circle cx="-3.3" cy="-3" r="1.2" fill="#3a2a2a"/><circle cx="3.3" cy="-3" r="1.2" fill="#3a2a2a"/><circle cx="7.5" cy="-1.5" r="2.2" fill="#3a2a2a"/>`;
+const mini=c=>`<path d="M0 0V-9" stroke="var(--stem)" stroke-width="1.5"/><g transform="translate(0 -10)"><circle cx="-2" r="1.8" fill="${c}"/><circle cx="2" r="1.8" fill="${c}"/><circle cy="-2" r="1.8" fill="${c}"/><circle cy="2" r="1.8" fill="${c}"/><circle r="1.1" fill="#ffd24d"/></g>`;
+let grass='';for(let x=3;x<240;x+=7)grass+=`<path d="M${x} 140 q${x%3-1} -7 ${2+(x%4)} -${8+(x*7)%6} q-1 ${5+(x%3)} 2 ${8+(x*7)%6}Z" fill="var(--grass)"/>`;
+const BG=[[42,34],[198,38],[72,28],[168,30],[20,22],[222,24],[96,20],[146,22]];
+function bed(id,grow){
+ const n=data[id],K=KIND[id],other=IDS.filter(i=>i!==id).map(i=>KIND[i]),parts=[];
+ const add=(key,x,y,svg)=>parts.push(`<g transform="translate(${x} ${y})"><g class="${grow&&key===n?'grow':''}">${svg}</g></g>`);
+ BG.forEach(([x,h],i)=>{if(n>=9+i)add(9+i,x,136,`<path d="M0 0 Q-2 ${-h/2} 0 ${-h}" stroke="var(--stem)" stroke-width="2.5" fill="none"/>${leaf(-h*.4,1,.5)}${leaf(-h*.4,-1,.5)}<g transform="translate(0 ${-h})">${flower(other[i%3],.6)}</g>`)});
+ const m=Math.min(n,6);add(n<=6?n:-1,120,136,mainPlant(m,K));
+ for(let i=0;i<24&&n>=19+i;i++)add(19+i,8+(i*37)%224,138,mini(['#f59bb8','#b89cf2','#ffffff','#ffcf5c','#a8d8f0'][i%5]));
+ if(n>=17)add(17,142,137,bug);
+ if(n>=7)add(7,170,56,bee);
+ if(n>=8)add(8,64,50,fly('#a8d8f0'));
+ if(n>=18)add(18,196,26,fly('#f7b6d2'));
+ return `<svg viewBox="0 0 240 150" role="img" aria-label="Beet nach ${n} gelösten Aufgaben"><ellipse cx="120" cy="140" rx="116" ry="10" fill="var(--soil)"/>${parts.join('')}${grass}</svg>`;
+}
+const progText=id=>{const n=data[id];return n<4?`${n} gelöst · noch ${4-n} bis zur ersten Blüte`:`${n} Aufgaben gelöst · jede weitere bringt etwas Neues`};
+const msgFor=n=>n<4?pick(['Richtig! Deine Pflanze wächst.','Stark – es sprießt!','Super, ein neues Stück Grün!']):n===4?'Juhu, die erste Blüte!':n===5?'Die Blüte wird größer!':n===6?'Eine zweite Blüte!':n===7?'Eine Biene kommt vorbei!':n===8?'Ein Schmetterling!':n<=16?'Eine neue Blume im Beet!':n===17?'Ein Marienkäfer!':n===18?'Noch ein Schmetterling!':'Neue Blümchen im Gras!';
+
+function home(){
+ [0,1].forEach(g=>{$('#g'+g).innerHTML=TILES.filter(t=>t.g===g).map(t=>`<button class="tile t-${t.c}" data-id="${t.id}"><div class="bed">${bed(t.id)}</div><b>${t.t}</b><span class="f">${t.f}</span><em>${progText(t.id)}</em></button>`).join('')});
+ $('#code').textContent=enc();
+}
+
+/* ---------- Aufgaben: g = gegebene Zeile, side = Nebenrechnung, lb = Umformung hinter der Zeile ---------- */
+const AB={side:1,ab:1,lb:'± b² (quadratische Ergänzung)',a:'Nebenrechnung: Welche Terme stehen für a und b in der binomischen Formel? Tipp: b ist die Zahl vor dem einfachen x geteilt durch 2.',h:'Vergleiche mit a² + 2ab + b²: a² = x², also a = x. 2ab ist der Term mit dem einfachen x.'};
+const SP=(d,e,f)=>({side:1,lb:'fertig ✓',a:'Lies den Scheitelpunkt ab.',h:`${f} hat den Scheitelpunkt S(d | e). Vorsicht: Bei (x + 2)² ist d = −2.`,p:['S( ',T(d),' | ',T(e),' )']});
+const GEN={
+spfL(n){for(;;){
+ const d=hOrI(),e=nz(-9,9),c=d*d+e,s=d>0?'−':'+',ad=Math.abs(d);if(!c)continue;
+ return[
+  {g:1,p:[`${n}(x) = (${tk('x','a','a')} ${s} ${tk(fmt(ad),'b','b')})²${sg(e)}`],lb:'binomische Formel anwenden'},
+  {p:[`${n}(x) = ${tk('x²','a','a²')} `,T(-2*d,'p','2ab'),'x + ',N(d*d,'b','b²'),sg(e)],lb:'zusammenfassen',a:'Wende die binomische Formel an: Trage 2ab und b² ein und wähle das Vorzeichen.',h:`(a ${s} b)² = a² ${s} 2ab + b² mit a = x und b = ${fmt(ad)}.`},
+  {p:[`${n}(x) = x² `,T(-2*d),'x ',T(c)],lb:'Normalform ✓',a:'Fasse die Zahlen ohne x zusammen.',h:`Rechne ${fmt(d*d)}${sg(e)}.`}]}},
+spfS(n){for(;;){
+ const a=pick([2,3,4,-1,-2,-3,0.5,-0.5]),d=nz(-5,5),e=nz(-9,9),s=d>0?'−':'+',ad=Math.abs(d),A=fA(a),C=a*d*d+e;if(!C)continue;
+ return[
+  {g:1,p:[`${n}(x) = ${A}(${tk('x','a','a')} ${s} ${tk(fmt(ad),'b','b')})²${sg(e)}`],lb:'binomische Formel in der Klammer'},
+  {p:[`${n}(x) = ${A}(${tk('x²','a','a²')} `,T(-2*d,'p','2ab'),'x + ',N(d*d,'b','b²'),`)${sg(e)}`],lb:'Klammer ausmultiplizieren',a:'Wende in der Klammer die binomische Formel an. Der Faktor bleibt vor der Klammer.',h:`(a ${s} b)² = a² ${s} 2ab + b² mit a = x und b = ${fmt(ad)}.`},
+  {p:[`${n}(x) = `,T(a,'k','Faktor'),'x² ',T(-2*a*d),'x ',T(a*d*d),sg(e)],lb:'zusammenfassen',a:`Multipliziere jeden Summanden in der Klammer mit ${fmt(a)}.`,h:'Achte auf die Vorzeichen: Minus mal Minus ergibt Plus.'},
+  {p:[`${n}(x) = `,T(a),'x² ',T(-2*a*d),'x ',T(C)],lb:'Normalform ✓',a:'Fasse die Zahlen ohne x zusammen.',h:`Rechne ${fmt(a*d*d)}${sg(e)}.`}]}},
+nfL(n){for(;;){
+ const d=hOrI(),e=nz(-9,9),b=-2*d,c=d*d+e,s=d>0?'−':'+',ad=Math.abs(d),dd=d*d;if(!c)continue;
+ return[
+  {g:1,p:[`${n}(x) = ${tk('x²','a','a²')} ${tk(term(b),'p','2ab')}${sg(c)}`],lb:'a und b bestimmen'},
+  {...AB,p:['a = ',X('a','a'),' &nbsp; &nbsp; b = ',N(ad,'b','b')]},
+  {p:[`${n}(x) = ${tk('x²','a','a²')} ${tk(term(b),'p','2ab')} + `,N(dd,'b','b²'),' − ',N(dd,'b','b²'),sg(c)],lb:'binomische Formel rückwärts',a:'Quadratische Ergänzung: Addiere b² und ziehe es gleich wieder ab.',h:`b = ${fmt(ad)}, also b² = ${fmt(ad)}².`},
+  {p:[`${n}(x) = (${tk('x','a','a')} `,T(-d,'b','b'),')² − ',N(dd,'b','b²'),sg(c)],lb:'zusammenfassen',a:'Schreibe die ersten drei Summanden als Klammer im Quadrat.',h:`a² ${s} 2ab + b² = (a ${s} b)²`},
+  {p:[`${n}(x) = (x ${s} ${fmt(ad)})² `,T(e)],lb:'Scheitelpunkt ablesen',a:'Fasse die Zahlen hinter der Klammer zusammen.',h:`Rechne − ${fmt(dd)}${sg(c)}.`},
+  SP(d,e,'f(x) = (x − d)² + e')]}},
+nfS(n){for(;;){
+ const a=pick([2,3,4,5,-1,-2,-3,-4]),d=nz(-5,5),e=Math.abs(a)===3?3*nz(-3,3):nz(-9,9);
+ const B=-2*a*d,C=a*d*d+e,p=-2*d,q=d*d+e/a,s=d>0?'−':'+',ad=Math.abs(d),dd=d*d,A=fA(a);if(!C||!q)continue;
+ return[
+  {g:1,p:[`${n}(x) = ${tk(A||'1','k','Faktor')}x² ${term(B)}${sg(C)}`.replace('>1<small','><small')],lb:'Faktor ausklammern'},
+  {p:[`${n}(x) = `,T(a,'k','Faktor'),`(${tk('x²','a','a²')} `,T(p,'p','2ab'),'x ',T(q),')'],lb:'a und b bestimmen',a:'Klammere den Faktor vor x² aus: Teile jede Zahl durch ihn.',h:a<0?'Der Faktor ist negativ – deshalb drehen sich in der Klammer die Vorzeichen um.':`Teile ${fmt(B)} und ${fmt(C)} durch ${fmt(a)}.`},
+  {...AB,a:'Nebenrechnung: Schau nur in die Klammer. Welche Terme stehen für a und b? Tipp: b ist die Zahl vor dem einfachen x geteilt durch 2.',p:['a = ',X('a','a'),' &nbsp; &nbsp; b = ',N(ad,'b','b')]},
+  {p:[`${n}(x) = ${A}(${tk('x²','a','a²')} ${tk(term(p),'p','2ab')} + `,N(dd,'b','b²'),' − ',N(dd,'b','b²'),`${sg(q)})`],lb:'binom. Formel rückwärts, zusammenfassen',a:'Quadratische Ergänzung in der Klammer: Addiere b² und ziehe es gleich wieder ab.',h:`b = ${fmt(ad)}, also b² = ${fmt(ad)}².`},
+  {p:[`${n}(x) = ${A}((${tk('x','a','a')} `,T(-d,'b','b'),')² ',T(e/a),')'],lb:'äußere Klammer auflösen',a:'Schreibe die Klammer im Quadrat und fasse die Zahlen dahinter zusammen.',h:`a² ${s} 2ab + b² = (a ${s} b)². Rechne dann − ${fmt(dd)}${sg(q)}.`},
+  {p:[`${n}(x) = ${A}(x ${s} ${fmt(ad)})² `,T(e)],lb:'Scheitelpunkt ablesen',a:`Multipliziere die Zahl hinter der Klammer mit ${fmt(a)}.`,h:`Der Faktor ${fmt(a)} bleibt vor der Klammer im Quadrat stehen.`},
+  SP(d,e,'f(x) = a(x − d)² + e')]}}
+};
+
+/* ---------- Übung ---------- */
+let cur=null;
+const parse=s=>{s=s.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/,/g,'.');if(!s)return NaN;if(s.includes('/')){const[x,y]=s.split('/');return Number(x)/Number(y)}return Number(s)};
+const near=(a,b)=>Math.abs(a-b)<1e-9;
+function field(f,j,st){
+ const dis=st==='act'?'':' disabled',dn=st==='done',sgn=f.v<0?'−':'+',num=f.k==='x'?'x':fmt(Math.abs(f.v));
+ const inp=`<input class="sq${dn?' ok':''}" data-k="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${f.l||'Zahl'}"${dn?` value="${num}"`:''}${dis}>`;
+ const sb=f.k==='t'?`<button class="sb${dn?' ok set':''}" data-k="${j}" aria-label="Vorzeichen"${dis}>${dn?sgn:'±'}</button>`:'';
+ return `<span class="fd${f.c?' c-'+f.c:''}">${sb}${inp}<small>${f.l}</small></span>`;
+}
+function open(id){
+ cur={id,t:TILES.find(t=>t.id===id)};$('#home').hidden=true;$('#ex').hidden=false;
+ $('#exT').textContent=cur.t.h;$('#auf').textContent='Arbeitsauftrag: '+cur.t.a+' Fülle die Lücken Zeile für Zeile aus.';
+ $('#bigBed').parentElement.style.setProperty('--c',`var(--${cur.t.c})`);newTask();scrollTo(0,0);
+}
+function setTip(n,on){const b=$('#t'+n);b.setAttribute('aria-pressed',on);if(n===1){$('#fp').hidden=!on;if(on)$('#t2').disabled=false}else document.body.classList.toggle('tip2',on)}
+function newTask(){
+ const rows=GEN[cur.id](pick(['f','g','h','k']));
+ Object.assign(cur,{rows,i:rows.findIndex(r=>!r.g),wrong:0,rev:false});
+ setTip(1,false);setTip(2,false);$('#t2').disabled=true;$('#done').innerHTML='';drawSide(false);drawRows();
+}
+function drawSide(grow){$('#bigBed').innerHTML=bed(cur.id,grow);$('#prog').textContent=progText(cur.id);$('#code2').textContent='Dein Code: '+enc()}
+function drawRows(){
+ $('#steps').innerHTML=cur.rows.map((r,i)=>{
+  if(i>cur.i)return'';
+  const st=r.g?'given':i<cur.i?'done':'act';let j=0;
+  const eq=r.p.map(x=>typeof x==='string'?x:field(x,j++,st)).join('');
+  const lb=st!=='act'?r.lb:'';
+  const task=st==='act'?`<div class="task"><p class="a">${r.a}</p><p class="hint">Tipp: ${r.h}</p><div class="ctl"><button class="pill chk">Prüfen</button><button class="rev"${cur.wrong>=2?'':' hidden'}>Zeile zeigen</button><span class="msg" aria-live="polite"></span></div></div>`:'';
+  return `<div class="row${r.side?' side':''}"><div class="eq">${eq}</div><div class="lb">${lb}</div>${task}</div>`}).join('');
+ const f=document.querySelector('.task')?.closest('.row').querySelector('.sb,.sq');if(f)f.focus({preventScroll:true});fit();
+}
+const fit=()=>document.querySelectorAll('.eq').forEach(e=>{let f=window.innerWidth<600?18:21;e.style.fontSize=f+'px';while(e.scrollWidth>e.clientWidth+1&&f>11){f-=.5;e.style.fontSize=f+'px'}});
+addEventListener('resize',fit);
+const actRow=()=>document.querySelector('.task')?.closest('.row');
+function check(){
+ const row=actRow();if(!row)return;const fl=cur.rows[cur.i].p.filter(x=>typeof x!=='string');let all=true;
+ const mark=(el,ok)=>{el.classList.remove('bad','ok');void el.offsetWidth;el.classList.add(ok?'ok':'bad');if(!ok)all=false};
+ fl.forEach((f,k)=>{
+  const inp=row.querySelector(`input[data-k="${k}"]`),v=inp.value;
+  if(f.k==='x')mark(inp,v.replace(/\s/g,'').toLowerCase()==='x');
+  else mark(inp,near(parse(v),Math.abs(f.v)));
+  if(f.k==='t'){const b=row.querySelector(`button.sb[data-k="${k}"]`);mark(b,b.textContent===(f.v<0?'−':'+'))}
+ });
+ if(all){advance();return}
+ cur.wrong++;row.querySelector('.msg').textContent='Noch nicht ganz – schau dir die roten Felder an.';
+ if(cur.wrong>=2)row.querySelector('.rev').hidden=false;
+ if(cur.rows[cur.i].ab)row.previousElementSibling?.classList.add('lab');
+}
+function advance(){cur.i++;while(cur.rows[cur.i]&&cur.rows[cur.i].g)cur.i++;cur.wrong=0;drawRows();if(cur.i>=cur.rows.length)finish()}
+function finish(){
+ let m;
+ if(cur.rev)m='Geschafft – diesmal mit „Zeile zeigen“. Löse die nächste allein, dann wächst dein Beet.';
+ else{data[cur.id]++;save();drawSide(true);m=msgFor(data[cur.id])}
+ $('#done').innerHTML=`<div class="win"><p>${m}</p><button class="pill" id="nxt">Nächste Aufgabe</button></div>`;$('#nxt').focus({preventScroll:true});
+}
+const setSign=(b,s)=>{b.textContent=s;b.classList.add('set');b.classList.remove('bad','ok')};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('tile'))open(t.dataset.id);
+ else if(t.classList.contains('sb'))setSign(t,t.textContent==='+'?'−':'+');
+ else if(t.classList.contains('chk'))check();
+ else if(t.classList.contains('rev')){cur.rev=true;advance()}
+ else if(t.id==='nxt'||t.id==='skip')newTask();
+ else if(t.id==='back'){$('#ex').hidden=true;$('#home').hidden=false;home();scrollTo(0,0)}
+ else if(t.id==='t1'||t.id==='t2'){const n=+t.id[1];setTip(n,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.id==='reset'){if(t.dataset.c){data={spfL:0,spfS:0,nfL:0,nfS:0};save();home();t.textContent='Garten zurücksetzen';delete t.dataset.c}else{t.dataset.c=1;t.textContent='Wirklich? Noch einmal klicken zum Zurücksetzen'}}
+});
+document.addEventListener('keydown',e=>{
+ const el=e.target;if(!el.closest||!el.closest('.task')&&!actRow()?.contains(el))return;
+ if(el.classList.contains('sb')&&['+','-','−'].includes(e.key)){e.preventDefault();setSign(el,e.key==='+'?'+':'−');const nx=el.nextElementSibling;if(nx)nx.focus();return}
+ if(e.key==='Enter'&&el.matches('input.sq')){e.preventDefault();const all=[...actRow().querySelectorAll('.sb,.sq')],k=all.indexOf(el),nx=all.slice(k+1).find(x=>x.tagName==='INPUT'?!x.value:x.textContent==='±');if(nx)nx.focus();else check()}
+});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const o=dec($('#ci').value);const m=$('#cmsg');if(!o){m.style.color='var(--bad)';m.textContent='Dieser Code passt nicht. Prüfe die Zeichen.';return}data=o;save();home();$('#ci').value='';m.style.color='var(--ok)';m.textContent='Stand geladen – weiter geht’s!'});
+home();
+}
+</script>
+</body>
+</html>
